@@ -78,6 +78,12 @@ This is the place for you to write reflections:
 
 #### Reflection Publisher-1
 
+1. Pada kasus BambangShop saat ini, satu model struct `Subscriber` sudah cukup. Semua subscriber masih menerima notifikasi dengan cara yang sama (HTTP request ke endpoint receiver), jadi trait belum wajib digunakan. Trait akan lebih berguna jika nanti ada beberapa jenis subscriber dengan perilaku update yang berbeda.
+
+2. `Vec` sebenarnya masih bisa dipakai, tetapi untuk kasus ini struktur berbasis map lebih tepat. Karena `Program.id` dan `Subscriber.url` diharapkan unik, penyimpanan berbasis key membuat proses pencarian, penghapusan, dan pengecekan keunikan lebih jelas dan efisien dibanding menelusuri list satu per satu.
+
+3. `DashMap` (atau struktur thread-safe lain) tetap dibutuhkan. Singleton dan `DashMap` menyelesaikan masalah yang berbeda: Singleton mengatur jumlah instance, sedangkan `DashMap` mengatur keamanan akses data saat concurrency. Karena web app bisa menerima request secara bersamaan, shared state yang thread-safe tetap diperlukan.
+
 #### Reflection Publisher-2
 
 #### Reflection Publisher-3

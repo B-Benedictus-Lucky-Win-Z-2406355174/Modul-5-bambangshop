@@ -93,3 +93,9 @@ This is the place for you to write reflections:
 3. Saya sudah mengeksplor Postman dan tool ini sangat membantu untuk menguji endpoint tanpa perlu membuat frontend terlebih dahulu. Dalam pengerjaan ini, Postman membantu saya mengirim request subscribe/unsubscribe dan memverifikasi respons API secara cepat, termasuk status code dan response body. Fitur yang menurut saya paling berguna adalah Collection (untuk menyimpan skenario request), Environment Variables (untuk ganti base URL/port dengan cepat), dan kemudahan mengulang request saat debugging. Ke depannya, fitur test script dan collection runner juga menarik untuk dipakai agar pengujian API bisa lebih konsisten dan semi-otomatis.
 
 #### Reflection Publisher-3
+
+1. Pada tutorial ini, variasi Observer Pattern yang digunakan adalah **Push model**. Publisher secara aktif mengirim data notifikasi ke subscriber ketika event terjadi (create, delete, atau promotion), sehingga subscriber tidak perlu meminta data terlebih dahulu.
+
+2. Jika dibayangkan menggunakan **Pull model**, ada kelebihan dan kekurangannya. Kelebihannya, subscriber bisa lebih fleksibel menentukan kapan mengambil data, dan beban publisher untuk mendorong data bisa lebih ringan. Namun, kekurangannya adalah notifikasi cenderung tidak real-time (ada delay sesuai interval polling), jumlah request dari subscriber bisa meningkat, sehingga traffic lebih besar, dan pengelolaan sinkronisasi data menjadi lebih menantang.
+
+3. Jika proses notifikasi tidak memakai multi-threading, maka pengiriman notifikasi cenderung berjalan satu per satu (sekuensial). Dampaknya, respons endpoint seperti create/delete/publish bisa menjadi lebih lambat, terutama jika ada subscriber yang lambat merespons atau timeout karena subscriber lain harus menunggu giliran. Menurut saya pendekatan tanpa multi-threading masih cukup untuk skala kecil (subscriber sedikit dan endpoint cepat), tetapi kurang ideal untuk beban yang lebih besar.

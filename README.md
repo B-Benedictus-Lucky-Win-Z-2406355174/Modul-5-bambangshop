@@ -86,4 +86,10 @@ This is the place for you to write reflections:
 
 #### Reflection Publisher-2
 
+1. Dalam MVC klasik, komponen Model memang bisa mencakup data sekaligus business logic. Namun pada praktik software engineering, pemisahan `Service` dan `Repository` membantu menjaga separation of concerns. `Repository` fokus pada akses dan penyimpanan data, sedangkan `Service` fokus pada aturan bisnis dan alur proses. Dengan pemisahan ini, kode lebih mudah diuji, lebih mudah dirawat, dan perubahan di penyimpanan data tidak terlalu memengaruhi logika bisnis.
+
+2. Jika hanya menggunakan Model, maka setiap model seperti Program, Subscriber, dan Notification berpotensi menampung terlalu banyak tanggung jawab sekaligus: struktur data, validasi, aturan bisnis, dan interaksi ke penyimpanan atau notifikasi. Menurut saya kondisi ini akan meningkatkan kompleksitas karena relasi antarmodel jadi semakin rapat (high coupling), method di masing-masing model menjadi panjang, dan perubahan kecil pada satu kebutuhan bisa memicu perubahan berantai ke model lain. Akibatnya, kode menjadi lebih sulit dibaca, dites, dan dikembangkan.
+
+3. Saya sudah mengeksplor Postman dan tool ini sangat membantu untuk menguji endpoint tanpa perlu membuat frontend terlebih dahulu. Dalam pengerjaan ini, Postman membantu saya mengirim request subscribe/unsubscribe dan memverifikasi respons API secara cepat, termasuk status code dan response body. Fitur yang menurut saya paling berguna adalah Collection (untuk menyimpan skenario request), Environment Variables (untuk ganti base URL/port dengan cepat), dan kemudahan mengulang request saat debugging. Ke depannya, fitur test script dan collection runner juga menarik untuk dipakai agar pengujian API bisa lebih konsisten dan semi-otomatis.
+
 #### Reflection Publisher-3
